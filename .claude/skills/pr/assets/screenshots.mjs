@@ -38,7 +38,7 @@ async function shoot(base, out, paths) {
       });
       await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
-      // theme.js hides and reshows the navbar on scroll, polling every 250ms
+      // The navbar controller hides and reshows the navbar on scroll, polling every 250ms
       await page.waitForTimeout(600);
       const file = path.join(out, `${slug(p)}-${viewportName}.png`);
       await page.screenshot({ path: file, fullPage: true, animations: "disabled" });

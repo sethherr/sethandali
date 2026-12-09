@@ -1,11 +1,7 @@
-# Jekyll
-_site
-.sass-cache
-.jekyll-metadata
-.jekyll-cache
-
-# Bundler
-vendor/bundle
+# Hugo
+public/
+resources/
+.hugo_build.lock
 
 # macOS
 .DS_Store

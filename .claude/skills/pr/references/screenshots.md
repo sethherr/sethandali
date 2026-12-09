@@ -15,35 +15,34 @@ Ask `github-pr-images` for the current `## Screenshots` comment body, if there i
 
 From the changed files:
 
-- `_layouts/default.html`, `_includes/menu-header.html`, `assets/css/**`, `assets/js/**`, a CDN bump → shared by everything: `/`, one post, one page (`/about.html`)
-- `_layouts/post.html` → a post with an image and one without
-- `_layouts/page.html` / `_pages/<x>.md` → that page (`/<x>.html`)
-- `index.html`, `_includes/main-loop-card.html` → `/` (and `/page2/` when pagination changed)
-- `404.html` → `/404.html`
-- A Jekyll, plugin or Sass upgrade → every page: list them with `find _site -name '*.html' | sed 's|^_site||; s|index.html$||'` after the build
+- `layouts/baseof.html`, `assets/css/**`, `assets/js/**`, a CDN bump → shared by everything: `/`, one post, one page (`/about.html`)
+- `layouts/posts/page.html` → a post with an image and one without
+- `layouts/page.html`, `layouts/sidebar.html` / `content/<x>.md` → that page (`/<x>.html`)
+- `layouts/home.html` → `/`
+- `layouts/categories.html`, `layouts/_partials/post-list-item.html` → `/categories.html`
+- `layouts/404.html` → `/404.html`
+- A Hugo, Tailwind or Stimulus upgrade → every page: list them with `find public -name '*.html' | sed 's|^public||; s|index.html$||'` after `npm run build`
 
-Post paths are `/<slugified-title>/` (`permalink: "/:title/"`).
+Post paths are the filename without its date: `content/posts/2022-04-30-wedding.md` → `/wedding/`.
 
 ## 2. Build and serve both sides
 
 The branch, from the repo root, on port 4100:
 
 ```bash
-JEKYLL_ENV=production bundle exec jekyll build -d tmp/screenshots/site-branch
-bundle exec jekyll serve --skip-initial-build --no-watch -d tmp/screenshots/site-branch --port 4100
+hugo server --port 4100
 ```
 
-**Check the base's toolchain first**: `git diff --quiet origin/main HEAD -- .tool-versions Gemfile.lock`. When it differs, don't build the base — mise would compile the base's Ruby for minutes, and its gems may not install. Capture **https://sethandali.com** as the base instead (it's what `main` deploys) and label it `live` in step 4.
+**Check the base's toolchain first**: `git diff --quiet origin/main HEAD -- .tool-versions package-lock.json`. When it differs, don't build the base — its dependencies may not install alongside the branch's. Capture **https://sethandali.com** as the base instead (it's what `main` deploys) and label it `live` in step 4.
 
 Otherwise build the base in a separate worktree, so the user's checkout never changes branch, on port 4101:
 
 ```bash
 git worktree add --detach tmp/screenshots/base origin/main
-cd tmp/screenshots/base && JEKYLL_ENV=production bundle exec jekyll build -d ../site-base
-bundle exec jekyll serve --skip-initial-build --no-watch -d tmp/screenshots/site-base --port 4101
+cd tmp/screenshots/base && npm ci && hugo server --port 4101
 ```
 
-Run the `serve` commands in the background and poll `curl -fs localhost:4100/` (and 4101) until they answer.
+Run the `server` commands in the background and poll `curl -fs localhost:4100/` (and 4101) until they answer.
 
 ## 3. Capture and compare
 

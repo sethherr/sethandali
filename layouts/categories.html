@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $categories := slice }}
+{{ range $posts.Reverse }}
+  {{ range .Params.categories }}
+    {{ if not (in $categories .) }}{{ $categories = $categories | append . }}{{ end }}
+  {{ end }}
+{{ end }}
+<div class="container">
+  <div class="-mx-[15px] flex flex-wrap justify-center">
+    <div class="relative min-h-px w-full px-[15px]">
+      <h1 class="mb-6 text-h6 font-bold uppercase wide:text-[1.1rem]">Categories</h1>
+
+      {{ range $category := $categories }}
+      <h4 class="spanborder font-bold capitalize" id="{{ lower $category }}"><span>{{ $category }}</span></h4>
+        {{ range $posts }}
+          {{ if in .Params.categories $category }}{{ partial "post-list-item.html" . }}{{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

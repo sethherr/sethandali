@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="container">
+  <div class="relative mb-4 bg-white pr-4">
+    <div class="relative z-1 h-full">
+      <div class="-mx-[15px] flex flex-wrap {{ if .Params.image }}justify-between{{ else }}justify-center{{ end }}">
+        <div class="relative min-h-px w-full self-center py-6 pr-0 pl-[15px] md:pr-6 {{ if .Params.image }}md:w-1/2{{ else }}md:w-2/3{{ end }}">
+          <p class="font-bold uppercase">
+            {{ partial "category-links.html" (dict "page" . "class" "text-danger hover:text-danger-dark" "lower" true) }}
+          </p>
+          <h1 class="mb-6 font-serif text-[25px] leading-[1.15] font-normal text-headline lg:text-[35px] xl:text-[3.2rem]">{{ .Title }}</h1>
+          <div class="flex items-center">
+            <small class="ml-4">
+              <span class="mt-1 block text-muted">{{ .Date.Format "Jan 02, 2006" }}</span>
+            </small>
+          </div>
+        </div>
+        {{ with .Params.image }}
+        <div class="relative min-h-px w-full self-center pr-0 pl-[15px] md:w-1/2">
+          <img class="rounded" src="{{ . }}" alt="{{ $.Title }}">
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-lg py-6">
+  <div class="-mx-[15px] flex flex-wrap justify-center">
+    <div class="relative min-h-px w-full px-[15px] lg:w-2/3">
+      <article class="article-post mb-6">
+        {{ .Content }}
+      </article>
+    </div>
+  </div>
+</div>
+{{ end }}

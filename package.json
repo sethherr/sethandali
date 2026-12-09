@@ -1,19 +1,17 @@
 {
-  "name": "SethAndAli",
-  "version": "1.0.0",
-  "description": "Site content is managed by [tina.io](https://tina.io/)",
-  "main": "index.js",
+  "name": "sethandali",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "hugo server --buildDrafts --buildFuture",
+    "build": "hugo --minify",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "tinacms": "^3.15.2"
+    "@hotwired/stimulus": "^3.2.2",
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
-    "@tinacms/cli": "^4.0.5",
-    "@types/node": "^24.0.0"
+    "playwright": "^1.65.2"
   }
 }

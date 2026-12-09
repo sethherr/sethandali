@@ -1,0 +1,47 @@
+baseURL = "https://sethandali.com/"
+locale = "en"
+enableRobotsTXT = true
+title = "Ali and Seth"
+# Posts and pages are listed by the templates, so there are no section or taxonomy pages
+disableKinds = ["section", "taxonomy", "term"]
+
+[security]
+# Two posts are written as HTML rather than markdown
+allowContent = ["! ^text/org$"]
+
+[security.exec]
+# The Tailwind CLI, from node_modules
+allow = ["^(dart-)?sass$", "^go$", "^git$", "^node$", "^postcss$", "^tailwindcss$"]
+
+[params]
+description = "Ali and Seth"
+email = "info@sethandali.com"
+logo = "/assets/images/kiss-backlit.jpg"
+
+[permalinks.page]
+# The slug comes from the filename: content/posts/2022-04-30-wedding.md -> /wedding/
+posts = "/:slug/"
+
+[frontmatter]
+date = [":filename", ":default"]
+
+[markup.goldmark.extensions]
+# Leave plain-text emails and URLs alone, as before
+linkify = false
+
+[markup.goldmark.renderer]
+# Posts contain raw HTML (photo lists, images with captions)
+unsafe = true
+
+[outputs]
+home = ["html", "rss"]
+
+[outputFormats.rss]
+# Keep the feed at the URL it had before
+baseName = "feed"
+
+[build]
+  # Rebuild the CSS when a template or post changes, so new Tailwind classes are picked up
+  [[build.cachebusters]]
+    source = "(layouts|content)/.*"
+    target = "css"
