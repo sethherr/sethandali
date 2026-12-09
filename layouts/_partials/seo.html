@@ -1,12 +1,12 @@
 {{- $title := cond .IsHome site.Title .Title -}}
 {{- $description := .Description -}}
 {{- if and (not $description) (eq .Section "posts") }}{{ $description = partial "excerpt.html" (dict "page" . "length" 0) }}{{ end -}}
-{{- $description = $description | default site.Params.description -}}
+{{- $description = $description | default site.Title -}}
 {{- $image := .Params.image | default site.Params.logo -}}
-<title>{{ with $title }}{{ . }} | {{ end }}{{ site.Title }}</title>
+<title>{{ $title }} | {{ site.Title }}</title>
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:title" content="{{ $title | default site.Title }}">
+<meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="en_US">

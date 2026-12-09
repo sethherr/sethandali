@@ -11,11 +11,9 @@ allowContent = ["! ^text/org$"]
 
 [security.exec]
 # The Tailwind CLI, from node_modules
-allow = ["^(dart-)?sass$", "^go$", "^git$", "^node$", "^postcss$", "^tailwindcss$"]
+allow = ["^node$", "^tailwindcss$"]
 
 [params]
-description = "Ali and Seth"
-email = "info@sethandali.com"
 logo = "/assets/images/kiss-backlit.jpg"
 
 [permalinks.page]
@@ -32,9 +30,6 @@ linkify = false
 [markup.goldmark.renderer]
 # Posts contain raw HTML (photo lists, images with captions)
 unsafe = true
-
-[outputs]
-home = ["html", "rss"]
 
 [outputFormats.rss]
 # Keep the feed at the URL it had before

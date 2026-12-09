@@ -1,11 +1,8 @@
 {{ define "main" }}
 {{ $posts := where site.RegularPages "Section" "posts" }}
 {{ $categories := slice }}
-{{ range $posts.Reverse }}
-  {{ range .Params.categories }}
-    {{ if not (in $categories .) }}{{ $categories = $categories | append . }}{{ end }}
-  {{ end }}
-{{ end }}
+{{ range $posts.Reverse }}{{ $categories = $categories | append .Params.categories }}{{ end }}
+{{ $categories = uniq $categories }}
 <div class="container">
   <div class="-mx-[15px] flex flex-wrap justify-center">
     <div class="relative min-h-px w-full px-[15px]">
@@ -13,8 +10,8 @@
 
       {{ range $category := $categories }}
       <h4 class="spanborder font-bold capitalize" id="{{ lower $category }}"><span>{{ $category }}</span></h4>
-        {{ range $posts }}
-          {{ if in .Params.categories $category }}{{ partial "post-list-item.html" . }}{{ end }}
+        {{ range where $posts "Params.categories" "intersect" (slice $category) }}
+          {{ partial "post-list-item.html" . }}
         {{ end }}
       {{ end }}
     </div>

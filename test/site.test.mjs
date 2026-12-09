@@ -31,7 +31,7 @@ describe("build", () => {
   });
 
   test("internal links and images point at files that exist", () => {
-    const htmlFiles = fs.readdirSync(SITE, { recursive: true }).filter((f) => f.endsWith(".html"));
+    const htmlFiles = fs.globSync("**/*.html", { cwd: SITE });
     for (const file of htmlFiles) {
       const html = fs.readFileSync(path.join(SITE, file), "utf8");
       for (const [, url] of html.matchAll(/(?:href|src)="?(\/[^"\s>#?]*)/g)) {
@@ -128,13 +128,11 @@ describe("in a browser", () => {
   test("the navbar hides while scrolling down and comes back scrolling up", async () => {
     const page = await newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(base + "/cedar-higgins-joins-the-family/");
-    const navTop = () => page.locator("nav").evaluate((el) => el.getBoundingClientRect().top);
 
     await page.mouse.wheel(0, 800);
     await page.waitForFunction(() => document.querySelector("nav").getBoundingClientRect().top < 0);
     await page.mouse.wheel(0, -300);
     await page.waitForFunction(() => document.querySelector("nav").getBoundingClientRect().top === 0);
-    assert.equal(await navTop(), 0);
     await page.close();
   });
 

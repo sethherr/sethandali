@@ -6,8 +6,8 @@
     <div class="relative min-h-px w-full px-[15px] {{ if $first }}md:ml-[16.666667%] md:w-2/3{{ else }}md:w-1/2{{ end }}">
       <div class="relative mb-12 flex min-w-0 flex-col rounded bg-white break-words">
         <a href="{{ .RelPermalink }}">
-          <div class="bg-cover bg-no-repeat wide:h-[300px]!"
-            style="{{ printf "background-image: url(%s); height: %s;" .Params.image (cond $first "400px" "300px") | safeCSS }}"></div>
+          <div class="bg-cover bg-no-repeat {{ if $first }}h-[400px]{{ else }}h-[300px]{{ end }} wide:h-[300px]"
+            style="{{ printf "background-image: url(%s);" .Params.image | safeCSS }}"></div>
         </a>
         <div class="flex flex-auto flex-col items-start pt-5">
           <h2 class="mb-0 text-h4 font-bold">

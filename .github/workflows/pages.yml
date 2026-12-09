@@ -24,7 +24,8 @@ jobs:
 
       - run: npm ci
 
-      - run: npx playwright install --with-deps chromium
+      # The tests only run headless, which needs just the headless shell
+      - run: npx playwright install --with-deps --only-shell chromium
 
       - run: npm test
 
