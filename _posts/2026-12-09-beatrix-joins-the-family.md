@@ -93,12 +93,23 @@ At 11:45pm we pulled the plug on operation vaginal birth party and went into sur
 
 Beatrix came out pink and screaming and got some skin-to-skin contact on the operating table as Ali was sewn up.
 
-<a href="/assets/images/2026-12-07-bea-on-operating-table.jpeg"><img src="/assets/images/2026-12-07-bea-on-operating-table.jpeg" alt="Beatrix doing skin-to-skin with Ali on the operating table" class="post-smaller-img"></a>
+<ul class="photo-list">
+  <li>
+    <a href="/assets/images/2026-12-07-bea-on-operating-table.jpeg">
+      <img src="/assets/images/2026-12-07-bea-on-operating-table.jpeg" alt="Beatrix doing skin-to-skin with Ali on the operating table">
+    </a>
+  </li>
+  <li>
+    <a href="/assets/images/2026-12-07-momma-snacks.jpeg">
+      <img src="/assets/images/2026-12-07-momma-snacks.jpeg" alt="Seth and Ali with Beatrix nursing in the hospital bed">
+    </a>
+  </li>
+</ul>
 
 
 <hr class="post-section-break mb-4 pb-3">
 
-p.s. enormous thanks to Grandma Glenma who's been staying at our house with Cedar. And thanks for reading this far! As a reward, here is a photo of Cedar decorating Gar and Kristen's Christmas tree with Daniel and the "piggy tail" he insisted on.
+p.s. enormous thanks to Grandma Glenma who's been staying at our house with Cedar. And thanks for reading this far! As a reward, here is a photo of Cedar decorating our housemates Gar and Kristen's Christmas tree with Daniel and the "piggy tail" he insisted on.
 
 <a href="/assets/images/2026-12-07-high-pony.jpeg"><img src="/assets/images/2026-12-07-high-pony.jpeg" alt="Cedar and Daniel decorating a Christmas tree" class="post-smaller-img"></a>
 
