@@ -69,6 +69,8 @@ Then stop both servers and `git worktree remove --force tmp/screenshots/base`.
 
 ## 4. Compose the Screenshots comment and hand it to `github-pr-images`
 
+**A long post at 2x is too big to upload** (a 2560×16666, 14 MB PNG gets a 422). Shrink any shot over ~5 MB first: `magick <x>.png -resize 50% -quality 82 <x>.jpg`, then reference the `.jpg`.
+
 Each `src` is the PNG's repo-relative path; `github-pr-images` uploads each and swaps in its asset URL. First line is always `## Screenshots` — the handle it's found by next time.
 
 **When `compare` said a page is `same` at both widths, don't post its images** — two identical captures say less than a line. List those pages in one sentence instead: `No visual change (pixel-identical, desktop and mobile): /, /about.html, /wedding/`.
