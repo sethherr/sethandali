@@ -8,6 +8,16 @@ mailchimp-list:
 include:
 - _pages
 - admin
+exclude:
+- README.md
+- LICENSE
+- package.json
+- yarn.lock
+- start.sh
+- tina
+- .tool-versions
+- .claude
+- .github
 permalink: "/:title/"
 plugins:
 - jekyll-feed
