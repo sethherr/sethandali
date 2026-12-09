@@ -130,7 +130,7 @@ Always pass the body via `--body-file`, not inline `--body`, to preserve formatt
 
 `.github/workflows/pages.yml` builds the site on every PR. `gh pr checks <number> --watch` after the push; a red build is the PR's to fix, not the user's.
 
-"No checks reported" straight after a push usually means the run hasn't been queued yet: wait about 30 seconds and watch again. If it persists, the PR probably the PR conflicts with its base (`gh pr view <number> --json mergeable` says `CONFLICTING`): GitHub doesn't run `pull_request` workflows then. The base moved after **Update from the base**; go back to it, then push again.
+"No checks reported" straight after a push usually means the run hasn't been queued yet: wait about 30 seconds and watch again. If it persists, the PR probably conflicts with its base (`gh pr view <number> --json mergeable` says `CONFLICTING`): GitHub doesn't run `pull_request` workflows then. The base moved after **Update from the base**; go back to it, then push again.
 
 ### What goes in a comment
 
