@@ -18,15 +18,13 @@ author: ''
 
 ---
 
-We decided to try for a vaginal birth after c-section (VBAC) even though uterine rupture is a scary phrase.
-
 All week Ali had been feeling like baby sister was ready to arrive. She was hungrier, slightly less nauseous, and the baby was aggressively trying to exit via any means necessary with strong kicks to the ribs and swift punches to the pelvis.
 
-Saturday morning, Ali, Seth, and Cedar all woke up feeling pretty good. It seemed like something might be up with Ali's water, or maybe she just peed herself like pregnant ladies do. After biking to the library it was clear it wasn't just pee, but we all still biked to Souvla for a last lunch. Seth said “I think we're done biking” but Ali reminded him she rode until 41 weeks while pregnant with Cedar.
+Saturday morning, Ali, Seth, and Cedar all woke up feeling pretty good. It seemed like something might be up with Ali's water, or maybe she just peed herself like pregnant ladies do. After biking to the library it was clear it wasn't just pee, but we all still biked to Souvla for a last lunch. Seth said (for the first and only time) “I think we're done biking” but Ali reminded him she rode until 41 weeks while pregnant with Cedar!
 
-Our dear friend and midwife Amanda came over around 2pm and confirmed Ali's bag of water broke! Early labor went much more smoothly this time. We spent some time making food, packing our bags and brainstorming names. Cedar's suggestions were Sutro, Astronaut and Pancakes (we have formally named our new car Pancakes), but ultimately we decided on Beatrix Marie.
+We came home and spent some time making food, packing our bags and brainstorming names. Cedar's suggestions were Sutro, Astronaut, and Pancakes (we have formally named our new car Pancakes), but ultimately we decided on Beatrix Marie.
 
-Honorary Auntie Elizabeth scooped Cedar up in her cargo bike around 5pm to go to the South End Rowing Club Holiday Party so Seth and Ali could finish preparations and ease into early labor. Seth picked up Cedar from the party (so Elizabeth could continue to rage. She came over after to spend the night and wake up with Cedar).
+Auntie Elizabeth scooped Cedar up in her cargo bike around 5pm to go to the South End Rowing Club Holiday Party so Seth and Ali could finish preparations and ease into early labor. Seth picked up Cedar from the party (so Elizabeth could continue to rage. She came over after to spend the night and wake up with Cedar).
 
 <ul class="photo-list">
   <li>
@@ -58,17 +56,17 @@ After Cedar went to sleep, Seth also went to sleep, and Ali wandered the house t
   </li>
 </ul>
 
-The contractions started in earnest at 1am. Amanda came back over to help as our over-qualified doula. We spent some time in the shower and a bunch of time on hands and knees doing group breathing/grunting/shouting. We were pretty optimistic because things seemed to be progressing more smoothly and gracefully (less kneeling down in the middle of the street, less vomiting), but Amanda performed a cervical exam and Ali was only at 1 cm dilation. Contractions were getting intense and our plan was to do the delivery in the hospital so we decided it was time to transfer there (a near faint exiting the shower might have encouraged this).
+The contractions started in earnest at 1am. Our dear friend Amanda (who happens to also be an incredible home birth midwife) came over to help as our over-qualified doula. We spent some time in the shower and a bunch of time on hands and knees doing group breathing/grunting/shouting. We were pretty optimistic because things seemed to be progressing more smoothly and gracefully (less kneeling down in the middle of the street, less vomiting), but Amanda performed a cervical exam and Ali was only at 1 cm dilation. Contractions were getting intense and our plan was to do the delivery in the hospital so we decided it was time to transfer there (a near faint exiting the shower might have encouraged this).
 
 <a href="/assets/images/2026-12-07-shower.jpeg" class="post-smaller-img captioned"><img src="/assets/images/2026-12-07-shower.jpeg" alt="Seth and Ali laughing in the shower"><em>Amanda took this photo to remind us that we were laughing during labor!</em></a>
 
 We drove to the hospital at 4am and with Ali obviously in active labor, were immediately admitted. Skipping simultaneously vomiting and peeing in the triage room was another win!
 
-The hospital was a hospital, with failed IV sticks, an auto-inflating arm cuff, a bundle of attached cables and, after hours of contractions without a significant increase in dilation, an epidural. The nurses were incredibly delightful and enamoured with Amanda even when she would step in to provide guidance.
+Hospital land was hospital land, with failed IV sticks, an auto-inflating arm cuff, a bundle of attached cables and, after hours of contractions without a significant increase in dilation, an epidural. The nurses were incredibly delightful and enamoured with Amanda even when she would step in to provide guidance or just correct them behind their backs.
 
-Around 7am, Seth went to sleep and Amanda went home to nurse her daughter and also sleep. Luckily, the nurses continued to be very friendly with us after Amanda, who had charmed them, left. Ali “chose” to stay awake until 3pm, at which time she had been awake for 33 consecutive hours.
+Around 7am, Seth went to sleep and Amanda went home to feed her daughters and also sleep. Luckily, the nurses continued to be very friendly with us after Amanda, who had charmed them, left. Ali “chose” to stay awake until 3pm, at which time she had been awake for 33 consecutive hours.
 
-The nurses were very encouraging and helpful with a variety of labor positions (and open to Ali's insistence on nudity) but despite trying to wiggle this baby out, dilation was slow moving. There were a variety of things that did not encourage a peaceful labor: in particular a swollen IV entrance point (leading to more failed sticks), and an epidural replacement, when the first stopped working, in a stressful situation involving timing someone else's emergency c-section (we told the anesthesiologist to come back after, but she insisted on rushing).
+The nurses were very encouraging and helpful with a variety of labor positions (and open to Ali's insistence on nudity) but despite trying to wiggle this baby out, dilation was slow moving. There were a variety of things that did not encourage a peaceful labor: in particular an IV that had to be replaced due to swelling and a second epidural when the first stopped working. Both of these were performed by a stressed and rushed anesthesiologist who kept telling us she had an emergency c-section she had to be in! And we told her to come back after but you know doctors!
 
 <a href="/assets/images/2026-12-07-labor-positions.jpeg"><img src="/assets/images/2026-12-07-labor-positions.jpeg" alt="Ali in the hospital bed" class="post-smaller-img"></a>
 
