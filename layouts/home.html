@@ -6,7 +6,7 @@
     <div class="relative min-h-px w-full px-[15px] {{ if $first }}md:ml-[16.666667%] md:w-2/3{{ else }}md:w-1/2{{ end }}">
       <div class="relative mb-12 flex min-w-0 flex-col rounded bg-white break-words">
         <a href="{{ .RelPermalink }}">
-          <div class="bg-cover bg-no-repeat {{ if $first }}h-[400px]{{ else }}h-[300px]{{ end }} wide:h-[300px]"
+          <div class="bg-cover bg-no-repeat max-md:bg-center {{ if $first }}h-[400px]{{ else }}h-[300px]{{ end }} wide:h-[300px]"
             style="{{ with .Params.image }}background-image: url('{{ . | relURL }}');{{ end }}"></div>
         </a>
         <div class="flex flex-auto flex-col items-start pt-5">
