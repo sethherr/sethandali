@@ -26,6 +26,13 @@
   margin-top: 10rem;
 }
 
+/* Center the cropped homepage card images on mobile */
+@media (max-width: 767.98px) {
+  .topfirstimage {
+    background-position: center;
+  }
+}
+
 /* Styles for photo list! */
 .photo-list {
   display: flex;
