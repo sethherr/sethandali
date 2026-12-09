@@ -8,6 +8,7 @@ categories:
 - kids
 
 image: "/assets/images/2026-12-07-beatrix-ali-seth.jpeg"
+excerpt: Operational birth party
 author: ''
 ---
 
