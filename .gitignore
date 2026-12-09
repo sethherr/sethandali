@@ -10,3 +10,6 @@ node_modules
 .env
 # Scratch files, e.g. PR screenshots
 tmp/
+
+# Claude Code worktrees
+.claude/worktrees/
