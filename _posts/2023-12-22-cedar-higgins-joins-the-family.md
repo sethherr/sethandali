@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Cedar Higgins joins the family!
+title: Cedar joins the family!
 categories:
 - Cedar
 - childbirth
