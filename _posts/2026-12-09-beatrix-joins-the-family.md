@@ -12,12 +12,6 @@ excerpt: Operational birth party
 author: ''
 ---
 
-<p class="pt-3"><em>Note: this birth story is less intense than <a href="/cedar-higgins-joins-the-family/">Cedar's birth story</a>, but it's still graphic. TL;DR we have a new baby girl and everyone is happy and healthy!</em></p>
-
-<h2 class="pt-3">Our birth story</h2>
-
----
-
 All week Ali had been feeling like baby sister was ready to arrive. She was hungrier, slightly less nauseous, and the baby was aggressively trying to exit via any means necessary with strong kicks to the ribs and swift punches to the pelvis.
 
 Saturday morning, Ali, Seth, and Cedar all woke up feeling pretty good. It seemed like something might be up with Ali's water, or maybe she just peed herself like pregnant ladies do. After biking to the library it was clear it wasn't just pee, but we all still biked to Souvla for a last lunch. Seth said (for the first and only time) “I think we're done biking” but Ali reminded him she rode until 41 weeks while pregnant with Cedar!
