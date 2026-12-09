@@ -18,6 +18,7 @@ exclude:
 - .tool-versions
 - .claude
 - .github
+- tmp
 permalink: "/:title/"
 plugins:
 - jekyll-feed
