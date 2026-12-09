@@ -1,0 +1,27 @@
+{
+  "attribution": {
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bundle exec jekyll build:*)",
+      "Bash(JEKYLL_ENV=production bundle exec jekyll build:*)",
+      "Bash(bundle exec jekyll serve:*)",
+      "Bash(yarn tinacms build:*)",
+      "Bash(node .claude/skills/pr/assets/screenshots.mjs:*)",
+      "Bash(ruby .claude/skills/github-pr-images/assets/upload_attachments.rb:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/mise-shims.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
