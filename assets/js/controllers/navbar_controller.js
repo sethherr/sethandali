@@ -7,6 +7,8 @@ export default class extends Controller {
 
   connect() {
     this.lastScrollTop = 0
+    // The threshold for hiding is the navbar's height when the page loads, before the menu opens
+    this.navbarHeight = this.element.offsetHeight
     this.scrolled = false
     this.interval = setInterval(() => this.checkScroll(), 250)
   }
@@ -26,9 +28,8 @@ export default class extends Controller {
     const scrollTop = window.scrollY
     if (Math.abs(this.lastScrollTop - scrollTop) <= 5) return
 
-    const height = this.element.offsetHeight
-    if (scrollTop > this.lastScrollTop && scrollTop > height) {
-      this.element.style.top = `-${height}px`
+    if (scrollTop > this.lastScrollTop && scrollTop > this.navbarHeight) {
+      this.element.style.top = `-${this.element.offsetHeight}px`
     } else if (scrollTop + window.innerHeight < document.documentElement.scrollHeight) {
       this.element.style.top = "0px"
     }
@@ -48,9 +49,12 @@ export default class extends Controller {
     menu.offsetHeight // apply the starting height before transitioning
     menu.style.transition = "height 0.35s ease"
     menu.style.height = opening ? fullHeight : "0px"
-    menu.addEventListener("transitionend", () => {
+    const finish = (event) => {
+      if (event.target !== menu) return // a transition on a link inside the menu
+      menu.removeEventListener("transitionend", finish)
       menu.removeAttribute("style")
       menu.classList.toggle("hidden", !opening)
-    }, { once: true })
+    }
+    menu.addEventListener("transitionend", finish)
   }
 }

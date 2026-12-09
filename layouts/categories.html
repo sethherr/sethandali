@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $posts := where site.RegularPages "Section" "posts" }}
 {{ $categories := slice }}
-{{ range $posts.Reverse }}{{ $categories = $categories | append .Params.categories }}{{ end }}
+{{ range $posts.Reverse }}{{ with .Params.categories }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
 {{ $categories = uniq $categories }}
 <div class="container">
   <div class="-mx-[15px] flex flex-wrap justify-center">

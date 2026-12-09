@@ -7,7 +7,7 @@
       <div class="relative mb-12 flex min-w-0 flex-col rounded bg-white break-words">
         <a href="{{ .RelPermalink }}">
           <div class="bg-cover bg-no-repeat {{ if $first }}h-[400px]{{ else }}h-[300px]{{ end }} wide:h-[300px]"
-            style="{{ printf "background-image: url(%s);" .Params.image | safeCSS }}"></div>
+            style="{{ with .Params.image }}background-image: url('{{ . | relURL }}');{{ end }}"></div>
         </a>
         <div class="flex flex-auto flex-col items-start pt-5">
           <h2 class="mb-0 text-h4 font-bold">

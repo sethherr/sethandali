@@ -30,11 +30,15 @@ describe("build", () => {
     for (const url of PAGES) assert.ok(fs.existsSync(fileFor(url)), `${url} is missing`);
   });
 
-  test("internal links and images point at files that exist", () => {
+  test("internal links and images point at files that exist, including card backgrounds", () => {
     const htmlFiles = fs.globSync("**/*.html", { cwd: SITE });
     for (const file of htmlFiles) {
       const html = fs.readFileSync(path.join(SITE, file), "utf8");
-      for (const [, url] of html.matchAll(/(?:href|src)="?(\/[^"\s>#?]*)/g)) {
+      const urls = [
+        ...html.matchAll(/(?:href|src)="?(\/[^"\s>#?]*)/g),
+        ...html.matchAll(/url\(['"]?(\/[^)"'#?]+)/g),
+      ].map((m) => m[1]);
+      for (const url of urls) {
         if (url.startsWith("//")) continue;
         const target = url.endsWith("/") || !path.extname(url) ? fileFor(url.replace(/\/?$/, "/")) : fileFor(url);
         assert.ok(fs.existsSync(target), `${file} links to ${url}, which doesn't exist`);

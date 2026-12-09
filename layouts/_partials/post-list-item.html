@@ -16,7 +16,7 @@
   {{ with .Params.image }}
   <div class="relative min-h-px w-full pr-0 pl-[15px] text-right md:w-1/4 md:shrink-0">
     <a href="{{ $.RelPermalink }}">
-      <img class="w-full" src="{{ . }}" alt="{{ $.Title }}">
+      <img class="w-full" src="{{ . | relURL }}" alt="{{ $.Title }}">
     </a>
   </div>
   {{ end }}

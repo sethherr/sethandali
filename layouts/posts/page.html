@@ -16,7 +16,7 @@
         </div>
         {{ with .Params.image }}
         <div class="relative min-h-px w-full self-center pr-0 pl-[15px] md:w-1/2">
-          <img class="rounded" src="{{ . }}" alt="{{ $.Title }}">
+          <img class="rounded" src="{{ . | relURL }}" alt="{{ $.Title }}">
         </div>
         {{ end }}
       </div>
