@@ -8,6 +8,19 @@
   margin: 0 auto;
 }
 
+/* A single image with a caption, matching the photo-list captions */
+.post-smaller-img.captioned {
+  font-size: 80%;
+  line-height: 1.5;
+  color: #212529 !important; /* body font color */
+}
+.post-smaller-img.captioned img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 5px;
+}
+
 /* Styles for photo list! */
 .photo-list {
   display: flex;

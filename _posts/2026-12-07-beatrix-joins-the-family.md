@@ -59,9 +59,7 @@ After Cedar went to sleep, Seth also went to sleep, and Ali wandered the house t
 
 The contractions started in earnest at 1am. Amanda came back over to help as our over-qualified doula. We spent some time in the shower and a bunch of time on hands and knees doing group breathing/grunting/shouting. We were pretty optimistic because things seemed to be progressing more smoothly and gracefully (less kneeling down in the middle of the street, less vomiting), but Amanda performed a cervical exam and Ali was only at 1 cm dilation. Contractions were getting intense and our plan was to do the delivery in the hospital so we decided it was time to transfer there (a near faint exiting the shower might have encouraged this).
 
-<a href="/assets/images/2026-12-07-shower.jpeg"><img src="/assets/images/2026-12-07-shower.jpeg" alt="Seth and Ali laughing in the shower" title="Amanda took this photo to remind us that we were laughing during labor!" class="post-smaller-img"></a>
-
-<p class="text-center"><em>Amanda took this photo to remind us that we were laughing during labor!</em></p>
+<a href="/assets/images/2026-12-07-shower.jpeg" class="post-smaller-img captioned"><img src="/assets/images/2026-12-07-shower.jpeg" alt="Seth and Ali laughing in the shower"><em>Amanda took this photo to remind us that we were laughing during labor!</em></a>
 
 We drove to the hospital at 4am and with Ali obviously in active labor, were immediately admitted. Skipping simultaneously vomiting and peeing in the triage room was another win!
 
