@@ -21,6 +21,11 @@
   margin: 0 0 5px;
 }
 
+/* A divider before a post's postscripts, with more room above it than Bootstrap's mt-5 */
+.post-section-break {
+  margin-top: 5rem;
+}
+
 /* Styles for photo list! */
 .photo-list {
   display: flex;

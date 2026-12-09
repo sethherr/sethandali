@@ -97,10 +97,12 @@ Beatrix came out pink and screaming and got some skin-to-skin contact on the ope
 <a href="/assets/images/2026-12-07-bea-on-operating-table.jpeg"><img src="/assets/images/2026-12-07-bea-on-operating-table.jpeg" alt="Beatrix doing skin-to-skin with Ali on the operating table" class="post-smaller-img"></a>
 
 
-<hr class="mt-5 mb-4 pb-3">
+<hr class="post-section-break mb-4 pb-3">
 
 p.s. enormous thanks to Grandma Glenma who's been staying at our house with Cedar. And thanks for reading this far! As a reward, here is a photo of Cedar decorating Gar and Kristen's Christmas tree with Daniel and the "piggy tail" he insisted on.
 
 <a href="/assets/images/2026-12-07-high-pony.jpeg"><img src="/assets/images/2026-12-07-high-pony.jpeg" alt="Cedar and Daniel decorating a Christmas tree" class="post-smaller-img"></a>
+
+<hr class="post-section-break mb-4 pb-3">
 
 p.p.s. And on the second day, we figured out that the migraine Ali had was actually post-dural puncture headache, which happens when an epidural nicks the spinal cord (because e.g. they were rushed). The fix is another epidural, so Ali got her third epidural - which immediately fixed the headache!
