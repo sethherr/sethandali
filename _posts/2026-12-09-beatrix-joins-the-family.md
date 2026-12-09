@@ -109,7 +109,7 @@ Beatrix came out pink and screaming and got some skin-to-skin contact on the ope
 
 <hr class="post-section-break mb-4 pb-3">
 
-p.s. enormous thanks to Grandma Glenma who's been staying at our house with Cedar. And thanks for reading this far! As a reward, here is a photo of Cedar decorating our housemates Gar and Kristen's Christmas tree with Daniel and the "piggy tail" he insisted on.
+p.s. enormous thanks to Grandma Glenma who's been staying at our house with Cedar. And thanks for reading this far! As a reward, here is a photo of Cedar decorating our housemates Gar and Kristen's Christmas tree with his best friend Daniel and the "piggy tail" he insisted on.
 
 <a href="/assets/images/2026-12-07-high-pony.jpeg"><img src="/assets/images/2026-12-07-high-pony.jpeg" alt="Cedar and Daniel decorating a Christmas tree" class="post-smaller-img"></a>
 
