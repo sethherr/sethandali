@@ -1,7 +1,7 @@
-{{- /* A post's first paragraph as plain text, cut to "length" characters (0 for no limit) */ -}}
+{{- /* A post's excerpt front matter, or its first paragraph, as plain text cut to "length" characters (0 for no limit) */ -}}
 {{- $page := .page -}}
-{{- $first := index (split (strings.TrimLeft "\n " $page.RawContent) "\n\n") 0 -}}
-{{- $first = $page.RenderString $first -}}
+{{- $first := $page.Params.excerpt -}}
+{{- if not $first }}{{ $first = $page.RenderString (index (split (strings.TrimLeft "\n " $page.RawContent) "\n\n") 0) }}{{ end -}}
 {{- $text := $first | plainify | replaceRE "\n" "" | htmlUnescape -}}
 {{- if and .length (gt (strings.RuneCount $text) .length) -}}
   {{- $text = printf "%s..." (substr $text 0 (sub .length 3)) -}}

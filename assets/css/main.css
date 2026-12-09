@@ -153,6 +153,24 @@
     margin: 0 auto;
   }
 
+  /* A single image with a caption, matching the photo-list captions */
+  .post-smaller-img.captioned {
+    font-size: 80%;
+    line-height: 1.5;
+    color: var(--color-body);
+    & img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 0 5px;
+    }
+  }
+
+  /* A divider before a post's postscripts, with room above it */
+  .post-section-break {
+    margin-top: 10rem;
+  }
+
   /* Text inputs on the contact page */
   .form-input {
     display: block;

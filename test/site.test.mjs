@@ -14,7 +14,7 @@ const SITE = path.resolve("tmp/test-site");
 const PAGES = [
   "/", "/about.html", "/categories.html", "/contact.html", "/privacy-policy.html", "/404.html",
   "/get-to-know-each-other/", "/engagement-ceremony/", "/wedding/", "/honeymoon/",
-  "/cedar-higgins-joins-the-family/", "/happy-valentines/",
+  "/cedar-higgins-joins-the-family/", "/happy-valentines/", "/beatrix-joins-the-family/",
   "/feed.xml", "/sitemap.xml", "/robots.txt",
 ];
 
@@ -54,7 +54,7 @@ describe("build", () => {
   test("the home page lists every post, newest first", () => {
     const posts = [...read("/").matchAll(/<h2[^>]*>\s*<a[^>]*href="?([^"\s>]+)/g)].map((m) => m[1]);
     assert.deepEqual(posts, [
-      "/happy-valentines/", "/cedar-higgins-joins-the-family/", "/honeymoon/",
+      "/beatrix-joins-the-family/", "/happy-valentines/", "/cedar-higgins-joins-the-family/", "/honeymoon/",
       "/wedding/", "/engagement-ceremony/", "/get-to-know-each-other/",
     ]);
   });
