@@ -7,7 +7,7 @@ categories:
 - family
 - kids
 
-image: "/assets/images/2026-12-07-beatrix-ali-seth.jpeg"
+image: "/assets/images/2026-12-07-beatrix-ali-seth-cropped.jpeg"
 excerpt: Operational birth party
 author: ''
 ---
