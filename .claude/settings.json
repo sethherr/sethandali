@@ -4,10 +4,10 @@
   },
   "permissions": {
     "allow": [
-      "Bash(bundle exec jekyll build:*)",
-      "Bash(JEKYLL_ENV=production bundle exec jekyll build:*)",
-      "Bash(bundle exec jekyll serve:*)",
-      "Bash(yarn tinacms build:*)",
+      "Bash(hugo:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run dev:*)",
       "Bash(node .claude/skills/pr/assets/screenshots.mjs:*)",
       "Bash(ruby .claude/skills/github-pr-images/assets/upload_attachments.rb:*)"
     ]
