@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ partial "seo.html" . }}
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  {{ with resources.Get "css/main.css" | css.TailwindCSS (dict "minify" hugo.IsProduction) | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ with resources.Get "js/main.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
+  <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+</head>
+
+<body class="overflow-x-hidden pt-[69.75px]" data-controller="scroll-to-hash">
+  <nav class="fixed inset-x-0 top-0 z-1030 flex flex-wrap items-center justify-between bg-white px-4 py-[0.3rem] transition-[top] duration-200 ease-in-out lg:flex-nowrap lg:justify-start"
+    data-controller="navbar" data-action="scroll@window->navbar#scroll">
+    <div class="container flex flex-wrap items-center justify-between max-lg:px-0 lg:flex-nowrap">
+      <a class="mr-8 inline-block py-[0.68rem] font-serif text-[1.55rem] whitespace-nowrap text-black/90 hover:text-black/90" href="/"><strong>{{ site.Title }}</strong></a>
+      <button class="cursor-pointer rounded focus:[outline:5px_auto_-webkit-focus-ring-color] border border-black/10 px-3 py-1 text-[1.15rem] leading-none text-black/50 lg:hidden" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation"
+        data-navbar-target="toggle" data-action="navbar#toggle">
+        <span class="inline-block size-[1.5em] bg-[url(/assets/images/navbar-toggler.svg)] bg-size-[100%_100%] bg-center bg-no-repeat align-middle"></span>
+      </button>
+      <div class="hidden grow basis-full items-center lg:flex lg:basis-auto" id="navbar-menu" data-navbar-target="menu">
+        <ul class="mr-auto mb-0 flex list-none flex-col items-center pl-0 lg:flex-row">
+          <li>
+            <a class="block px-0 py-[0.8rem] text-[0.93rem] text-black/50 hover:text-black/70 lg:px-[0.9rem]" href="/about.html">About</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mt-[30px] min-h-[400px]">
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+
+</html>

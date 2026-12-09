@@ -1,0 +1,6 @@
+{{- /* Links to the categories page; "class" styles the links, "lower" lowercases their text */ -}}
+<span>
+  {{ range .page.Params.categories }}
+  <a class="{{ $.class }}" href="/categories.html#{{ lower . }}">{{ cond $.lower (lower .) . }}</a><span class="last:hidden">, </span>
+  {{ end }}
+</span>

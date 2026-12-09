@@ -1,0 +1,23 @@
+<div class="mb-12 flex justify-between">
+  <div class="pr-4">
+    <h2 class="mb-1 text-h4 font-bold">
+      <a class="text-body hover:text-green" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+    <p class="mt-[10px] text-excerpt">
+      {{ partial "excerpt.html" (dict "page" . "length" 186) }}
+    </p>
+    <small class="block text-muted">
+      In {{ partial "category-links.html" (dict "page" . "class" "capitalize text-muted") }}
+    </small>
+    <small class="text-muted">
+      {{ .Date.Format "Jan 02, 2006" }}
+    </small>
+  </div>
+  {{ with .Params.image }}
+  <div class="relative min-h-px w-full pr-0 pl-[15px] text-right md:w-1/4 md:shrink-0">
+    <a href="{{ $.RelPermalink }}">
+      <img class="w-full" src="{{ . | relURL }}" alt="{{ $.Title }}">
+    </a>
+  </div>
+  {{ end }}
+</div>

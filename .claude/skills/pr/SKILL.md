@@ -55,11 +55,11 @@ When updating an **existing** PR, leave its base untouched — run `gh pr edit` 
 
 ### Update from the base
 
-Follow the `merge-conflicts` skill: `git fetch origin` then `git merge --no-edit origin/main`, merge (never rebase), keep the merge commit to just the merge. Tina CMS commits content straight to `main`, so it is often ahead even when nobody else is working on the site.
+Follow the `merge-conflicts` skill: `git fetch origin` then `git merge --no-edit origin/main`, merge (never rebase), keep the merge commit to just the merge.
 
 ### Simplify and build
 
-`references/pre-push-cleanup.md` has this in full: `/simplify` when the diff has code in it, then a production build of the site (and the Tina admin when `tina/` changed). Commit everything it produces.
+`references/pre-push-cleanup.md` has this in full: `/simplify` when the diff has code in it, then `npm test`, which builds the site. Commit everything it produces.
 
 ## Publish
 
@@ -84,14 +84,14 @@ If you skipped **Prepare the branch**, `git fetch origin` first. If the branch h
 
 The diff is visual if a changed path renders into a page a reviewer could look at:
 
-- `_layouts/**`, `_includes/**`
+- `layouts/**`
 - `assets/css/**`, `assets/js/**`
-- `index.html`, `404.html`, `_pages/**`
-- `_config.yml` keys that render (`name`, `logo`, `authors`, `paginate`, `permalink`, `defaults`)
-- `_posts/**` — usually Tina content edits; visual only when the user is asking about how the post looks
+- `content/*.md` (the pages)
+- `hugo.toml` keys that render (`title`, `permalinks`, `markup`)
+- `content/posts/**` — visual only when the user is asking about how the post looks
 - A CDN `<script>`/`<link>` version bump in a layout — it can change rendering even though the markup barely moves
 
-Not visual: `.github/**`, `.claude/**`, `Gemfile*`, `package.json`, `yarn.lock`, `tina/**` (the CMS, not the site), README. A dependency upgrade that *could* change output (Jekyll, a plugin, a Sass compiler) counts as visual — the screenshots are how you show it didn't.
+Not visual: `.github/**`, `.claude/**`, `test/**`, README. A dependency upgrade that *could* change output (Hugo, Tailwind, Stimulus) counts as visual — the screenshots are how you show it didn't.
 
 Markup a reviewer can't see is also excluded — a `meta` tag, an `aria-` attribute, a comment. Ask what the shot would *show*, not whether a template changed.
 
@@ -106,7 +106,7 @@ Rules:
 - **Bias hard toward brevity.** Default to a one-line intro plus 2–3 bullets. A bullet that fits on one line beats one that wraps three times.
 - **Cut anything visible in the diff.** Keep only what it doesn't make obvious: what the PR changes for a visitor or an editor, and any non-obvious decision a reviewer would otherwise reverse-engineer.
 - **Describe the end state, not the journey.** No "first pass" / "second pass", no "originally we tried X then switched to Y". When updating an existing body, rewrite it to describe the current diff — don't append a changelog.
-- **Say what has to happen after merge.** A change to the Pages settings, a Tina Cloud reindex, anything the deploy doesn't do by itself — that leads the body.
+- **Say what has to happen after merge.** A change to the Pages settings, anything the deploy doesn't do by itself — that leads the body.
 - **No "Test plan" section unless the user asks.**
 - **No Claude Code attribution footer**, here or in any comment this workflow posts. It should read like the human author wrote it.
 - **Link the issue when there is one.** `Closes #12` on its own line. Don't invent a number.
@@ -129,6 +129,8 @@ Always pass the body via `--body-file`, not inline `--body`, to preserve formatt
 ### Check the build
 
 `.github/workflows/pages.yml` builds the site on every PR. `gh pr checks <number> --watch` after the push; a red build is the PR's to fix, not the user's.
+
+"No checks reported" usually means the PR conflicts with its base (`gh pr view <number> --json mergeable` says `CONFLICTING`): GitHub doesn't run `pull_request` workflows then. The base moved after **Update from the base**; go back to it, then push again.
 
 ### What goes in a comment
 

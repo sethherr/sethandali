@@ -33,7 +33,7 @@ If 1–3 turn up nothing and the branch clearly builds on another feature branch
 ## Bring a branch up to date
 
 - `git fetch origin`, then `git merge --no-edit origin/<base>` (the base resolved above, not reflexively `main`).
-- **Read what the merge brought in from the merge itself, not from an earlier ahead/behind count** — `git log --oneline <pre-merge-HEAD>..<merge-commit>^2`. A Tina CMS edit can land on `main` mid-conversation, so a count taken before the merge under-reports it.
+- **Read what the merge brought in from the merge itself, not from an earlier ahead/behind count** — `git log --oneline <pre-merge-HEAD>..<merge-commit>^2`. A count taken before the merge can under-report it.
 - **Merge, never rebase.** Republishing a rebased branch needs a force-push, and we never force-push.
 - If uncommitted work blocks the merge, commit that work first (it belongs to the branch anyway), then merge.
 - Already up to date → nothing to do.
@@ -95,7 +95,7 @@ What it catches:
 
 - **Deleted code coming back.** A constant, predicate, or callback the base removed reappears, along with the call sites that reference it — reintroducing behavior the base decided against.
 - **Another branch's change riding along.** A retention window, a flag, a tweak that came in when you merged a sibling branch and the base never took. Not yours to carry; reset it.
-- **Committed churn in generated files.** `git checkout --` reverts to HEAD, not to the base — so once churn is committed it survives every later revert. Check lockfiles and `tina/tina-lock.json` specifically; a diff that's only timestamps/nonces should be reset to the base.
+- **Committed churn in generated files.** `git checkout --` reverts to HEAD, not to the base — so once churn is committed it survives every later revert. Check lockfiles specifically; a diff that's only timestamps/nonces should be reset to the base.
 - **Your side calling an API the base deleted.** Nothing conflicts: your file is untouched by the merge and the base's deletion lands cleanly, so the break only shows up when the site builds. Fix it in the commit after the merge, never in it.
 
 ## Extracting a slice of another branch: `git checkout <branch> -- <file>` overwrites, it doesn't merge
@@ -109,11 +109,11 @@ comm -12 <(git diff --name-only $MB origin/main | sort) <(git diff --name-only $
 
 ## A merged lockfile needs an install before anything else runs
 
-A dependency bump arriving in the merge leaves `Gemfile.lock` ahead of what's installed, and `bundle exec jekyll` dies with `Could not find <gem> in locally installed gems (Bundler::GemNotFound)` — `bundle install` is the whole fix, and it should leave the lockfile untouched (if it rewrites it, the merge resolved it wrong). A merged `yarn.lock` needs `yarn install --frozen-lockfile` the same way. A `.tool-versions` change needs `mise install`.
+A dependency bump arriving in the merge leaves `package-lock.json` ahead of what's installed, and the build dies on a missing module — `npm ci` is the whole fix, and it should leave the lockfile untouched (if it rewrites it, the merge resolved it wrong). A `.tool-versions` change needs `mise install`.
 
 ## Build the site after every merge
 
-`bundle exec jekyll build`, and `yarn tinacms build --local --skip-cloud-checks` when the merge touched `tina/` (its output in `admin/` is gitignored). A bad auto-merge in a layout or `_config.yml` parses fine as text — the build, and a look at the pages it touched, is what catches it.
+`npm test`, which builds it. A bad auto-merge in a layout or `hugo.toml` parses fine as text — the build, and a look at the pages it touched, is what catches it.
 
 ## Never force-push
 

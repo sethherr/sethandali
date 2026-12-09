@@ -19,36 +19,28 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: .tool-versions
-          bundler-cache: true
+      # Installs Node and Hugo at the versions in .tool-versions
+      - uses: jdx/mise-action@v5
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .tool-versions
-          cache: yarn
+      - run: npm ci
 
-      - run: yarn install --frozen-lockfile
+      # The tests only run headless, which needs just the headless shell
+      - run: npx playwright install --with-deps --only-shell chromium
 
-      # Builds the CMS into admin/. Tina Cloud only reindexes the schema once it is on
-      # main, so its schema check would fail the build that ships a Tina upgrade.
-      - name: Build Tina admin
-        run: yarn tinacms build --skip-cloud-checks
-        env:
-          GITHUB_BRANCH: main
+      - run: npm test
 
       - id: pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v6
 
       - name: Build site
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: production
+        if: github.event_name != 'pull_request'
+        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
 
   deploy:
     if: github.event_name != 'pull_request'

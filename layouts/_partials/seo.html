@@ -1,0 +1,22 @@
+{{- $title := cond .IsHome site.Title .Title -}}
+{{- $description := .Description -}}
+{{- if and (not $description) (eq .Section "posts") }}{{ $description = partial "excerpt.html" (dict "page" . "length" 0) }}{{ end -}}
+{{- $description = $description | default site.Title -}}
+{{- $image := .Params.image | default site.Params.logo -}}
+<title>{{ $title }} | {{ site.Title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $image | absURL }}">
+{{- if eq .Section "posts" }}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- else }}
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+{{- end }}
